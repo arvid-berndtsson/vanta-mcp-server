@@ -103,10 +103,74 @@ A [Model Context Protocol](https://modelcontextprotocol.com/) server that provid
 
 ## Configuration
 
-### Vanta OAuth Credentials
+### Remote MCP Server (Recommended)
+
+Vanta hosts an official remote MCP server that lets you connect using your existing Vanta account — no API credentials required.
+
+> **Note:** The remote MCP server is currently in beta and available to all Vanta customers. You must be a **Vanta Admin** to use it.
+
+**Regional endpoints** — use the URL that matches where your company's data resides:
+
+| Region | URL |
+| ------ | --- |
+| US | `https://mcp.vanta.com/mcp` |
+| EU | `https://mcp.eu.vanta.com/mcp` |
+| AUS | `https://mcp.aus.vanta.com/mcp` |
+
+#### Usage with Claude Code
+
+**Option 1: Manual setup**
+
+Run the following command in your terminal, then authenticate in Claude Code by running `/mcp`, selecting **vanta**, and completing the OAuth flow in your browser:
+
+```bash
+claude mcp add --transport http vanta https://mcp.vanta.com/mcp
+```
+
+**Option 2: Claude Code plugin**
+
+The official Vanta plugin bundles the MCP connection together with purpose-built remediation skills (`/vanta:fix-test`, `/vanta:list-tests`):
+
+```
+/plugin marketplace update anthropics/claude-plugins-official
+/plugin install vanta-mcp-plugin@claude-plugins-official
+/reload-plugins
+```
+
+Then run `/mcp`, select **Vanta**, choose your region, and complete the OAuth flow in your browser.
+
+#### Usage with Cursor
+
+1. Open **Settings** in Cursor.
+2. Select **Tools & MCP → Add custom MCP**.
+3. Add the following configuration:
+
+```json
+{
+  "mcpServers": {
+    "vanta": {
+      "url": "https://mcp.vanta.com/mcp"
+    }
+  }
+}
+```
+
+#### Usage with Perplexity
+
+1. Set up a remote customer connector.
+2. For the **URL**, enter `https://mcp.vanta.com/mcp`.
+3. For **Authentication**, select **OAuth**.
+
+---
+
+### Self-Hosted Server (Developer API)
+
+If you prefer to run the MCP server yourself using Vanta's developer API — for example, to integrate it with tools that are not yet supported by the remote server — follow the steps below.
+
+#### Vanta OAuth Credentials
 
 1. Create OAuth credentials from [Vanta's developer dashboard](https://developer.vanta.com/docs/api-access-setup)
-2. Save the `client_id` and `client_secret` to an env file:
+2. Save the `client_id` and `client_secret` to a JSON file:
    ```json
    {
      "client_id": "your_client_id_here",
@@ -116,7 +180,7 @@ A [Model Context Protocol](https://modelcontextprotocol.com/) server that provid
 
 > **Note:** Vanta currently allows only a single active access_token per Application. [More info here](https://developer.vanta.com/docs/api-access-setup#authentication-and-token-retrieval)
 
-### Usage with Claude Desktop
+#### Usage with Claude Desktop
 
 Add the server to your `claude_desktop_config.json`:
 
@@ -136,7 +200,7 @@ Add the server to your `claude_desktop_config.json`:
 
 If you are unfamiliar with setting up MCP servers in Claude Desktop, [here is an example](https://modelcontextprotocol.io/quickstart/user) in the official MCP documentation.
 
-### Usage with Cursor
+#### Usage with Cursor
 
 Add the server to your Cursor MCP settings:
 
@@ -154,7 +218,7 @@ Add the server to your Cursor MCP settings:
 }
 ```
 
-### Usage with Codex
+#### Usage with Codex
 
 Add the server to your `~/.codex/config.toml`:
 
@@ -171,7 +235,7 @@ Alternatively, use the Codex CLI to add the server interactively:
 codex mcp add vanta --env VANTA_ENV_FILE=/absolute/path/to/your/vanta-credentials.env -- npx -y @vantasdk/vanta-mcp-server
 ```
 
-### Environment Variables
+#### Environment Variables
 
 - `VANTA_ENV_FILE` (required): Absolute path to the JSON file containing your OAuth credentials
 
@@ -214,7 +278,7 @@ This will:
 2. Make the output executable
 3. Place built files in the `build/` directory
 
-Now you can configure Claude Desktop or Cursor to use the built executable:
+Now you can configure your AI tool to use the built executable (self-hosted approach):
 
 ```json
 {
