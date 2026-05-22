@@ -170,7 +170,7 @@ If you prefer to run the MCP server yourself using Vanta's developer API — for
 #### Vanta OAuth Credentials
 
 1. Create OAuth credentials from [Vanta's developer dashboard](https://developer.vanta.com/docs/api-access-setup)
-2. Save the `client_id` and `client_secret` to a JSON file:
+2. Save the `client_id` and `client_secret` to a JSON file (e.g. `vanta-credentials.json`):
    ```json
    {
      "client_id": "your_client_id_here",
@@ -191,7 +191,7 @@ Add the server to your `claude_desktop_config.json`:
       "command": "npx",
       "args": ["-y", "@vantasdk/vanta-mcp-server"],
       "env": {
-        "VANTA_ENV_FILE": "/absolute/path/to/your/vanta-credentials.env"
+        "VANTA_ENV_FILE": "/absolute/path/to/your/vanta-credentials.json"
       }
     }
   }
@@ -211,7 +211,7 @@ Add the server to your Cursor MCP settings:
       "command": "npx",
       "args": ["-y", "@vantasdk/vanta-mcp-server"],
       "env": {
-        "VANTA_ENV_FILE": "/absolute/path/to/your/vanta-credentials.env"
+        "VANTA_ENV_FILE": "/absolute/path/to/your/vanta-credentials.json"
       }
     }
   }
@@ -226,13 +226,13 @@ Add the server to your `~/.codex/config.toml`:
 [mcp_servers.vanta]
 command = "npx"
 args = ["-y", "@vantasdk/vanta-mcp-server"]
-env = { VANTA_ENV_FILE = "/absolute/path/to/your/vanta-credentials.env" }
+env = { VANTA_ENV_FILE = "/absolute/path/to/your/vanta-credentials.json" }
 ```
 
 Alternatively, use the Codex CLI to add the server interactively:
 
 ```bash
-codex mcp add vanta --env VANTA_ENV_FILE=/absolute/path/to/your/vanta-credentials.env -- npx -y @vantasdk/vanta-mcp-server
+codex mcp add vanta --env VANTA_ENV_FILE=/absolute/path/to/your/vanta-credentials.json -- npx -y @vantasdk/vanta-mcp-server
 ```
 
 #### Environment Variables
@@ -287,7 +287,7 @@ Now you can configure your AI tool to use the built executable (self-hosted appr
       "command": "node",
       "args": ["/absolute/path/to/vanta-mcp-server/build/index.js"],
       "env": {
-        "VANTA_ENV_FILE": "/absolute/path/to/your/vanta-credentials.env"
+        "VANTA_ENV_FILE": "/absolute/path/to/your/vanta-credentials.json"
       }
     }
   }
@@ -366,7 +366,7 @@ If you want to test a local build you can do so using:
 npx @modelcontextprotocol/inspector node path/to/build/index.js
 ```
 
-In the browser window you will then need to add the environment variable "VANTA_ENV_FILE": "/absolute/path/to/your/vanta-credentials.env"
+In the browser window you will then need to add the environment variable "VANTA_ENV_FILE": "/absolute/path/to/your/vanta-credentials.json"
 
 ## Example Usage
 
