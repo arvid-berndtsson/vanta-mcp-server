@@ -154,6 +154,23 @@ Add the server to your Cursor MCP settings:
 }
 ```
 
+### Usage with Codex
+
+Add the server to your `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.vanta]
+command = "npx"
+args = ["-y", "@vantasdk/vanta-mcp-server"]
+env = { VANTA_ENV_FILE = "/absolute/path/to/your/vanta-credentials.env" }
+```
+
+Alternatively, use the Codex CLI to add the server interactively:
+
+```bash
+codex mcp add vanta --env VANTA_ENV_FILE=/absolute/path/to/your/vanta-credentials.env -- npx -y @vantasdk/vanta-mcp-server
+```
+
 ### Environment Variables
 
 - `VANTA_ENV_FILE` (required): Absolute path to the JSON file containing your OAuth credentials
